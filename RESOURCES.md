@@ -80,7 +80,7 @@
 - [Akinshin: Quantile absolute deviation (2022)](https://arxiv.org/abs/2208.13459)
   Исследовательское предложение QAD и сравнение с MAD. Для scale functional, tuning и robustness/efficiency; отдельно различать calibration under normality и произвольное распределение. Для урока 0009 прочитаны §1–3.5 PDF v1: raw QAD, atoms/ties, Kτ, Gaussian efficiency, SQAD/OQAD; §4 использован для мотива согласования robust центра. Не переносить lim E из статьи из одной consistency по вероятности: в уроке population target задаётся напрямую, состоятельность доказывается отдельно через Lipschitz bound для центра. Конечные примеры и контрпример H с атомом 1/2 выведены самостоятельно.
 - [Akinshin: Finite-sample Rousseeuw–Croux scale estimators (2022)](https://arxiv.org/abs/2209.12268)
-  Monte Carlo corrections и finite-sample efficiency для Sn/Qn. Использовать для малых samples; численные поправки не выдавать за exact theorem.
+  Monte Carlo corrections и finite-sample efficiency для Sn/Qn. Для урока 0010 прочитаны стр. 2–4, Table 3 (стр. 7), §2.2/Table 4. В примере используются округлённые поправки n=3…20 из Table 3; n=2 заменён точным аналитическим коэффициентом. Численные поправки не выдавать за exact theorem. Собственные counts/covariance proof, пример двух кластеров ties и MSE-разбор не приписывать статье.
 - [Akinshin: Weighted quantile estimators (2023)](https://arxiv.org/abs/2304.07265)
   Weighted extensions и quantile exponential smoothing. Для moving distributions, определения target и effective sample size.
 - [SciPy: mannwhitneyu](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html)
@@ -107,6 +107,18 @@
 
 - [SciPy: median_abs_deviation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.median_abs_deviation.html)
   Официальная документация, просмотрена для урока 0009: raw MAD, scale="normal" делит на Φ⁻¹(0.75), выбор center не меняет внешнюю median на mean. Это API-уточнения, не доказательство consistency или универсальной оценки SD. Вычислительный пример курса использует stdlib и заданный type 7 без зависимости от SciPy.
+
+- [Rousseeuw & Croux: Alternatives to the Median Absolute Deviation (1993)](https://wis.kuleuven.be/stat/robust/papers/publications-1993/rousseeuwcroux-alternativestomedianad-jasa-1993.pdf)
+  Первичная работа Sn/Qn; для урока0010 definitions/constants/efficiency дополнительно проверены по авторскому paper Akinshin (2022) и исходному коду robustbase. Точный sample Sn использует lowmed_i highmed_j, Qn ранг choose(floor(n/2)+1,2). Исправленная normal constant Qn — 1/(sqrt2 Φ⁻¹(5/8)), не старое2.2219.
+- [robustbase: исходный R/qnsn.R](https://github.com/cran/robustbase/blob/master/R/qnsn.R)
+  Первичный код и [официальная документация](https://cran.r-project.org/web/packages/robustbase/refman/robustbase.html): определения k, normal constants и finite.corr defaults. Runtime R здесь не установлен; соответствие definitions проверяется самостоятельно, побитового совпадения с пакетом не заявлять. В текстовом Value документации встречается σ², но эти scale имеют единицы σ: не переносить эту опечатку.
+- [Massart: The Tight Constant in the Dvoretzky–Kiefer–Wolfowitz Inequality (1990)](https://doi.org/10.1214/aop/1176990746)
+  Для урока 0011 проверена формулировка двухсторонней границы 2 exp(−2nε²) в авторском abstract на [ResearchGate](https://www.researchgate.net/publication/38360933_The_Tight_Constant_in_the_Dvoretzky-Kiefer-Wolfowitz_Inequality). Полный PDF издателя не открылся; полное доказательство константы не изучено и в уроке не воспроизводится. Обращение границы и two-group union bound изложены самостоятельно.
+- [Howard & Ramdas: Sequential estimation of quantiles with applications to A/B-testing and best-arm identification (2022)](https://arxiv.org/abs/1906.09712)
+  Для урока 0011 прочитаны PDF v5 introduction и §4, особенно fixed-sample DKW (13) и обращение CDF. Их quantile conventions включают отдельные upper/lower inverses; в курсе явно задан один lower inverse Type 1, а его границы доказаны непосредственно, в том числе при atoms. Современные time-uniform confidence sequences только обозначены как продолжение; не приписывать нашей fixed-n лаборатории их optional-stopping guarantees. Не переносить simulation results best-arm algorithms на сервис пользователя.
+
+- [Ravikumar / Wasserman: Nonparametric Density Estimation, §1](https://www.cs.cmu.edu/~pradeepr/716/files_sp24/lect_notes/densityestimation.pdf)
+  Прочитано введение: эмпирическое распределение дискретно, для оценивания плотности используют сглаживание и bandwidth. Для дополнительного spoiler урока 0011. Собственная нижняя граница f≥fhat_h−ε/h−Kh/2 получена из uniform CDF event и известного Lipschitz bound K на h-окрестности интервала; не приписывать её конспекту и не заменять K неподтверждённой оценкой.
 
 ## Wisdom (Communities)
 

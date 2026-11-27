@@ -1,6 +1,6 @@
 # Программа: Robust & nonparametric statistics
 
-Каждая строка — отдельный HTML-урок на 20–30 минут. Это маршрут, а не утверждение о пройденном материале. Готовы уроки 0001–0009; следующие выбираются по ответам пользователя. Основной рабочий кейс: quantile curves и time-limit hits распределённой БД; для ясности статистических концептов используются и другие предметные области.
+Каждая строка — отдельный HTML-урок на 20–30 минут. Это маршрут, а не утверждение о пройденном материале. Готовы уроки 0001–0011; следующие выбираются по ответам пользователя. Основной рабочий кейс: quantile curves и time-limit hits распределённой БД; для ясности статистических концептов используются и другие предметные области.
 
 ## Основание: вопрос, распределение, устойчивость
 
@@ -16,11 +16,11 @@
 7. **Harrell–Davis** — Beta kernel как вспомогательная позиция, вывод весов интегрированием inverse ECDF, точные положительные веса и breakdown 1/n; расчёт Beta(3,3), замена максимума и парная Monte Carlo при одном target. Дополнение: consistency при ограниченном носителе. Готов: `lessons/0007-harrell-davis.html`.
 8. **Trimmed Harrell–Davis** — fixed-width HDI, частичные граничные ячейки, точный finite replacement breakdown; доказательство consistency через локализацию рангов без moment assumptions, конечная граница через Bernoulli counts/Hoeffding и локальную нижнюю границу density. Парная Monte Carlo: повышение breakdown не гарантирует меньшую MSE. Готов: `lessons/0008-trimmed-harrell-davis.html`.
 9. **MAD и QAD** — raw radius и normal-calibrated scale, вывод Kτ; разные пределы при одинаковом SD; Lipschitz bound для оценённого центра и точные достаточные условия consistency по F и H. Ties, explosion/implosion, конечные пороги; дополнительно Gaussian efficiency, SQAD/OQAD и контрпример на границе атома. Готов: `lessons/0009-mad-qad.html`.
-10. **Sn, Qn и finite-sample corrections** — сравнить scale estimators при одинаковой цели; проверить малые samples.
+10. **Sn, Qn и finite-sample corrections** — low/high medians, diagonal convention, точный ранг Qn вместо Type7 quartile; normal constants, зависимость пар и counts-proof consistency Qn без moment assumptions. Конечные normal corrections, точный n=2 и Monte Carlo bias/variance/MSE, Qn degeneracy при нескольких кластерах ties. Готов: `lessons/0010-sn-qn.html`.
 
 ## Сравнение групп и A/B testing
 
-11. **Effect curves** — shift/ratio functions, выбранный tail interval и practical thresholds; отличить pointwise от simultaneous uncertainty, не выводить improvement всего хвоста из двух значений.
+11. **Effect curves** — shift/ratio functions и отличие от распределения парных изменений, выбранный tail interval и practical thresholds. Pointwise/simultaneous coverage, DKW для двух CDF, доказательство обращения в Type 1 quantile bands без normality/moment assumptions; вывод Δ/R bands и проверка всех p через монотонные границы подынтервалов. Неограниченные концы и консервативность p99, различие фиксированного n и confidence sequences. Готов: [урок 0011](lessons/0011-effect-curves.html).
 12. **Rank tests** — что проверяет Mann–Whitney U; почему это не общий test равенства medians и не omnibus detector всех различий.
 13. **Paired design и query mix** — fixed workload/stratification, paired queries, randomization unit и pseudoreplication; pooled quantiles при изменении смеси, смена состава success/error. Probability of superiority как дополнительный estimand, не замена quantile curve.
 14. **Permutation tests** — вывести reference distribution из допустимых перестановок; разобрать exchangeability и unequal variances.

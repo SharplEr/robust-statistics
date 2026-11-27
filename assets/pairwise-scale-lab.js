@@ -20,7 +20,7 @@
    row(head,['i / j',...values.map((v,i)=>(i+1)+': '+number(v)),'Внутренний high median'],'th');
    const matrix=lab.querySelector('[data-pair-matrix]');matrix.replaceChildren();
    data.matrix.forEach((line,i)=>row(matrix,[(i+1)+': '+number(values[i]),...line.map((x,j)=>number(x)+(i===j?' ∗':'')),number(data.rowRadii[i])]));
-   lab.querySelector('[data-pair-radii]').textContent='Радиусы строк: ['+data.rowRadii.map(number).join('; ')+']. После сортировки: ['+data.rowRadii.slice().sort((a,b)=>a-b).map(number).join('; ')+']. Внешний low median: ранг '+data.l+', raw Sn='+number(data.sRaw)+'.';
+   lab.querySelector('[data-pair-radii]').textContent='Верхние медианы расстояний по строкам: ['+data.rowRadii.map(number).join('; ')+']. После сортировки: ['+data.rowRadii.slice().sort((a,b)=>a-b).map(number).join('; ')+']. Внешний low median: ранг '+data.l+', raw Sn='+number(data.sRaw)+'.';
    const summary=lab.querySelector('[data-pair-summary]');summary.replaceChildren();
    for(const [name,raw,scaled]of [['MAD',data.madRaw,data.mad],['Sn',data.sRaw,data.s],['Qn',data.qRaw,data.q]])row(summary,[name,number(raw),number(scaled)]);
    lab.querySelector('[data-pair-sd]').textContent='Sample SD с делителем n−1: '+number(data.sd)+'. Здесь сравниваются статистики одной выборки; истинная population σ не задана.';
