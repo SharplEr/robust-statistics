@@ -1,6 +1,6 @@
 # Программа: Robust & nonparametric statistics
 
-Каждая строка — отдельный HTML-урок на 20–30 минут. Это маршрут, а не утверждение о пройденном материале. Готовы уроки 0001–0011; следующие выбираются по ответам пользователя. Основной рабочий кейс: quantile curves и time-limit hits распределённой БД; для ясности статистических концептов используются и другие предметные области.
+Каждая строка — отдельный HTML-урок на 20–30 минут. Это маршрут, а не утверждение о пройденном материале. Готовы уроки 0001–0013; следующие выбираются по ответам пользователя. Основной рабочий кейс: quantile curves и time-limit hits распределённой БД; для ясности статистических концептов используются и другие предметные области.
 
 ## Основание: вопрос, распределение, устойчивость
 
@@ -21,8 +21,8 @@
 ## Сравнение групп и A/B testing
 
 11. **Effect curves** — shift/ratio functions и отличие от распределения парных изменений, выбранный tail interval и practical thresholds. Pointwise/simultaneous coverage, DKW для двух CDF, доказательство обращения в Type 1 quantile bands без normality/moment assumptions; вывод Δ/R bands и проверка всех p через монотонные границы подынтервалов. Неограниченные концы и консервативность p99, различие фиксированного n и confidence sequences. Готов: [урок 0011](lessons/0011-effect-curves.html).
-12. **Rank tests** — что проверяет Mann–Whitney U; почему это не общий test равенства medians и не omnibus detector всех различий.
-13. **Paired design и query mix** — fixed workload/stratification, paired queries, randomization unit и pseudoreplication; pooled quantiles при изменении смеси, смена состава success/error. Probability of superiority как дополнительный estimand, не замена quantile curve.
+12. **Mann–Whitney U** — вероятность превосходства на порядковой шкале, половинный учёт ничьих и сумма рангов. Несмещённость и среднеквадратичная состоятельность, точный односторонний перебор меток. Контрпримеры для гипотез о медиане и вероятности выигрыша. Готов: [урок 0012](lessons/0012-mann-whitney.html).
+13. **Paired design и query mix** — fixed workload/stratification, paired queries, randomization unit и pseudoreplication; pooled quantiles при изменении смеси, смена состава success/error. Взвешенная CDF, парный выигрыш и вероятность превосходства для независимых ID. Готов: [урок 0013](lessons/0013-paired-workload.html).
 14. **Permutation tests** — вывести reference distribution из допустимых перестановок; разобрать exchangeability и unequal variances.
 15. **Confidence intervals** — exact quantile intervals через Binomial distribution, coverage и отличие от prediction interval.
 16. **Bootstrap** — percentile, basic и BCa; зависимые данные, extreme quantiles и случаи некорректного resampling.

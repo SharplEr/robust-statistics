@@ -83,6 +83,9 @@
   Monte Carlo corrections и finite-sample efficiency для Sn/Qn. Для урока 0010 прочитаны стр. 2–4, Table 3 (стр. 7), §2.2/Table 4. В примере используются округлённые поправки n=3…20 из Table 3; n=2 заменён точным аналитическим коэффициентом. Численные поправки не выдавать за exact theorem. Собственные counts/covariance proof, пример двух кластеров ties и MSE-разбор не приписывать статье.
 - [Akinshin: Weighted quantile estimators (2023)](https://arxiv.org/abs/2304.07265)
   Weighted extensions и quantile exponential smoothing. Для moving distributions, определения target и effective sample size.
+- [Mann и Whitney (1947), On a Test of Whether one of Two Random Variables is Stochastically Larger than the Other](https://doi.org/10.1214/aoms/1177730491). Исходный подсчёт порядков двух независимых непрерывных выборок и нулевое распределение. [Полный текст](https://webspace.ship.edu/pgmarr/Geo441/Readings/Mann%20and%20Whitney%201947%20-%20On%20a%20Test%20of%20Whether%20one%20of%20Two%20Random%20Variables%20is%20Stochastically%20Larger%20than%20the%20Other.pdf).
+- [Fay и Proschan (2010), Wilcoxon–Mann–Whitney or t-test?](https://healy.econ.ohio-state.edu/fayproschan.pdf). Раздел 5.1 и приложение D разбирают равенство распределений, модель сдвига, гипотезу о вероятности превосходства и пределы интерпретации обычной калибровки.
+- [Акиньшин, p-value distribution of the Mann–Whitney U test in the finite case](https://aakinshin.net/posts/mann-whitney-pvalue-distribution/). Авторский пример дискретности двустороннего p-value без совпадений. В уроке 12 дан отдельный односторонний расчёт с совпадениями.
 - [SciPy: mannwhitneyu](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html)
   Официальная спецификация test, alternatives, ties и exact/asymptotic computation. Для проверки вызовов Python и ограничений location interpretation.
 - [SciPy: permutation_test](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html)
@@ -130,3 +133,9 @@
 - Перед A/B lessons добавить источники по sequential testing, multiple comparisons и cluster randomization, соответствующие выбранному design.
 - Перед PCA lesson добавить первичную работу о robust subspace estimation при rowwise contamination, отличив её от entrywise sparse corruption в Principal Component Pursuit.
 - Перед tail estimation lesson выбрать источник по finite-sample uncertainty p99; не переносить результаты для median на extreme quantiles без условий.
+
+## Парный нагрузочный тест и состав смеси (урок 0013)
+
+- [Kalibera и Jones, Rigorous Benchmarking in Reasonable Time (2013)](https://kar.kent.ac.uk/33611/45/p63-kaliber.pdf). Первичная экспериментальная работа. Разделы 6–7 рассматривают вариацию внутри процесса и между запусками. Формула дисперсии для учебных парных разностей в уроке выведена для отдельно заданной аддитивной модели.
+- [Chernozhukov, Fernández-Val и Melly, Inference on Counterfactual Distributions](https://web.mit.edu/people/vchern/papers/counterfactual_2012Nov1.pdf). Формулы (2.1)–(2.2) задают интегрирование условной CDF по целевому составу и обращение полученной CDF. Урок использует конечный случай с двумя слоями и собственным численным примером.
+- [Hurlbert, Pseudoreplication and the Design of Ecological Field Experiments (1984)](https://doi.org/10.2307/1942661). Исходная постановка псевдорепликации, различие между повторением воздействия и измерениями внутри экспериментальной единицы.

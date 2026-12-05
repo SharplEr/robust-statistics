@@ -1,0 +1,16 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Памятка 13 · Парный нагрузочный тест</title><link rel="stylesheet" href="../assets/vendor/katex/katex.min.css"><link rel="stylesheet" href="../assets/course.css">
+<script defer src="../assets/vendor/katex/katex.min.js"></script><script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script><script defer src="../assets/math.js"></script></head>
+<body class="reference-card"><div class="shell narrow"><header class="topbar"><a href="../index.html">Statistics / Reference 13</a><nav><a href="../lessons/0013-paired-workload.html">Урок 13</a><a href="glossary.html">Глоссарий</a></nav></header>
+<main><div class="hero"><p class="eyebrow">Две версии сервиса · один набор запросов</p><h1>Парный нагрузочный тест</h1><p class="lede">Сколько выигрывает хвост на заданной нагрузке и какие запросы ускорились при повторном воспроизведении?</p></div>
+<section><h2>Сначала задать поток</h2><p>Назови старую и новую версии A и B, единицы времени, классы запросов и целевые доли. Пусть \(w\) — доля широких запросов. При известной CDF каждого класса получаем для \(g\in\{A,B\}\)</p>
+<div class="formula">\[F_g^{(w)}(t)=(1-w)F_{g,\text{узк}}(t)+wF_{g,\text{шир}}(t).\]</div>
+<p>Найди первое время, к которому накопилась доля \(p\), и сравни \(Q_B^{(w)}(p)-Q_A^{(w)}(p)\) при общем \(w\). Если изменение смеси влияет на очереди, воспроизведи целевую нагрузку. Для p95 среди успешных используй доли классов среди успешных в заданном потоке.</p></section>
+<section><h2>Затем выбрать сравнение</h2><table><thead><tr><th>Вопрос</th><th>Что требуется</th></tr></thead><tbody>
+<tr><td>Как изменился p95?</td><td>Два распределения задержек при общих целевых весах.</td></tr>
+<tr><td>Как часто ускорился тот же запрос?</td><td>Пары времён по ID в одном блоке, правило учёта ничьих и веса ID.</td></tr>
+<tr><td>Как часто B быстрее независимого запроса A?</td><td>Два независимо выбранных ID. Вес пары равен произведению весов ID.</td></tr></tbody></table>
+<p>Для времени меньшая величина лучше. При половине очка за ничью парный выигрыш равен \(\Pr(B_I&lt;A_I)+\tfrac12\Pr(B_I=A_I)\), где \(I\) — общий случайный ID.</p></section>
+<section><h2>Где происходит независимый повтор</h2><p>При двух периодах на блок и отдельном случайном выборе порядка AB/BA в каждом блоке единица назначения версии — период. В блоке один выбор порядка. Повторяй целые блоки для оценки межблочной вариации. Записывай ID, класс, время, версию, блок, порядок, статус, достижение лимита и полноту ответа.</p></section>
+<p class="source"><a href="https://kar.kent.ac.uk/33611/45/p63-kaliber.pdf">Kalibera и Jones о повторениях</a> · <a href="https://web.mit.edu/people/vchern/papers/counterfactual_2012Nov1.pdf">Chernozhukov и соавт. о составе распределения</a></p></main>
+<footer class="footer no-print"><a href="../lessons/0013-paired-workload.html#lab">Лаборатория</a> · Печать: Ctrl/Cmd + P</footer></div></body></html>
